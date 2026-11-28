@@ -2,18 +2,27 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
 <div class="sidebar-wrapper bg-light border-end">
-    <div class="text-center pb-3 mb-3 border-bottom">
-        <div class="d-inline-flex align-items-center justify-content-center bg-danger bg-opacity-10 text-danger rounded-circle p-3 mb-2">
-            <i class="bi bi-shield-shaded fs-3"></i>
-        </div>
-        <h6 class="mb-0 fw-bold"><c:out value="${sessionScope.currentUser.fullName}" /></h6>
-        <small class="text-muted">@<c:out value="${sessionScope.currentUser.username}" /></small>
-        <div class="mt-1">
-            <span class="badge bg-danger">Platform Administrator</span>
-        </div>
+    <div class="d-flex d-lg-none justify-content-between align-items-center mb-2">
+        <span class="fw-bold text-dark"><i class="bi bi-shield-shaded text-danger me-2"></i>Admin Menu</span>
+        <button class="btn btn-sm btn-outline-danger" type="button" data-bs-toggle="collapse"
+                data-bs-target="#adminSidebarNav" aria-expanded="false" aria-controls="adminSidebarNav">
+            <i class="bi bi-list me-1"></i> Menu
+        </button>
     </div>
 
-    <ul class="sidebar-menu">
+    <div class="collapse d-lg-block" id="adminSidebarNav">
+        <div class="text-center pb-3 mb-3 border-bottom">
+            <div class="d-inline-flex align-items-center justify-content-center bg-danger bg-opacity-10 text-danger rounded-circle p-3 mb-2">
+                <i class="bi bi-shield-shaded fs-3"></i>
+            </div>
+            <h6 class="mb-0 fw-bold"><c:out value="${sessionScope.currentUser.fullName}" /></h6>
+            <small class="text-muted">@<c:out value="${sessionScope.currentUser.username}" /></small>
+            <div class="mt-1">
+                <span class="badge bg-danger">Platform Administrator</span>
+            </div>
+        </div>
+
+        <ul class="sidebar-menu">
         <li>
             <a href="${pageContext.request.contextPath}/admin/dashboard"
                class="sidebar-link ${activeTab == 'dashboard' ? 'active' : ''}">
@@ -72,5 +81,6 @@
                 </button>
             </form>
         </li>
-    </ul>
+        </ul>
+    </div>
 </div>

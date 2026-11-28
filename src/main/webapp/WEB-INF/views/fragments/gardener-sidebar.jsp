@@ -2,18 +2,27 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
 <div class="sidebar-wrapper">
-    <div class="text-center pb-3 mb-3 border-bottom">
-        <div class="d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 text-success rounded-circle p-3 mb-2">
-            <i class="bi bi-person-bounding-box fs-3"></i>
-        </div>
-        <h6 class="mb-0 fw-bold"><c:out value="${sessionScope.currentUser.fullName}" /></h6>
-        <small class="text-muted">@<c:out value="${sessionScope.currentUser.username}" /></small>
-        <div class="mt-1">
-            <span class="badge bg-success bg-opacity-25 text-success">Gardener Member</span>
-        </div>
+    <div class="d-flex d-lg-none justify-content-between align-items-center mb-2">
+        <span class="fw-bold text-dark"><i class="bi bi-person-badge text-success me-2"></i>Gardener Menu</span>
+        <button class="btn btn-sm btn-botanical-outline" type="button" data-bs-toggle="collapse"
+                data-bs-target="#gardenerSidebarNav" aria-expanded="false" aria-controls="gardenerSidebarNav">
+            <i class="bi bi-list me-1"></i> Menu
+        </button>
     </div>
 
-    <ul class="sidebar-menu">
+    <div class="collapse d-lg-block" id="gardenerSidebarNav">
+        <div class="text-center pb-3 mb-3 border-bottom">
+            <div class="d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 text-success rounded-circle p-3 mb-2">
+                <i class="bi bi-person-bounding-box fs-3"></i>
+            </div>
+            <h6 class="mb-0 fw-bold"><c:out value="${sessionScope.currentUser.fullName}" /></h6>
+            <small class="text-muted">@<c:out value="${sessionScope.currentUser.username}" /></small>
+            <div class="mt-1">
+                <span class="badge bg-success bg-opacity-25 text-success">Gardener Member</span>
+            </div>
+        </div>
+
+        <ul class="sidebar-menu">
         <li>
             <a href="${pageContext.request.contextPath}/gardener/dashboard"
                class="sidebar-link ${activeTab == 'dashboard' ? 'active' : ''}">
@@ -75,5 +84,6 @@
                 </button>
             </form>
         </li>
-    </ul>
+        </ul>
+    </div>
 </div>

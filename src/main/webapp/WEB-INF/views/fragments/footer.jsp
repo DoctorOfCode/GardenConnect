@@ -14,10 +14,9 @@
                     A collaborative platform connecting horticulturalists, urban balcony growers, and enthusiastic beginners. Cultivating knowledge, sharing harvests, and celebrating biodiversity.
                 </p>
                 <div class="d-flex gap-3 fs-5 mt-3">
-                    <a href="#" class="text-white-50 hover-white"><i class="bi bi-github"></i></a>
-                    <a href="#" class="text-white-50 hover-white"><i class="bi bi-instagram"></i></a>
-                    <a href="#" class="text-white-50 hover-white"><i class="bi bi-twitter-x"></i></a>
-                    <a href="#" class="text-white-50 hover-white"><i class="bi bi-youtube"></i></a>
+                    <a href="https://github.com/Sakshamtiwari15/GardenConnect" target="_blank" rel="noopener noreferrer" aria-label="GardenConnect GitHub Repository" class="text-white-50 hover-white"><i class="bi bi-github"></i></a>
+                    <a href="${pageContext.request.contextPath}/tips" aria-label="Gardening Tips" class="text-white-50 hover-white"><i class="bi bi-journal-richtext"></i></a>
+                    <a href="${pageContext.request.contextPath}/discussions" aria-label="Community Discussions" class="text-white-50 hover-white"><i class="bi bi-chat-dots"></i></a>
                 </div>
             </div>
 

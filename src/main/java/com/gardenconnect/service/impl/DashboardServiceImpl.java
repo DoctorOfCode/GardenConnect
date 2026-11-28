@@ -8,6 +8,11 @@ import com.gardenconnect.model.ModerationStatus;
 import com.gardenconnect.model.ProjectStatus;
 import com.gardenconnect.model.Role;
 import com.gardenconnect.service.DashboardService;
+
+/**
+ * Service implementation aggregating KPI metrics and Chart.js analytical datasets
+ * for the public landing page, Gardener portal, and Administrator dashboard.
+ */
 public class DashboardServiceImpl implements DashboardService {
 
     private final UserDAO userDAO;

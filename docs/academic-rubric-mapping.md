@@ -13,7 +13,7 @@ This document serves as an exhaustive evaluation and grading guide for faculty e
 
 | Rubric Criterion | Marks | Evaluated Domain | Primary Source Files & Interfaces | Concrete Evidence & Verification |
 |---|:---:|---|---|---|
-| **1. Problem Understanding & Solution Design** | **8** | Architecture, Requirements & Domain Modeling | • [architecture.md](file:///c:/shaurya/Online%20Gardening%20Community%20Platform/docs/architecture.md)<br>• [database-schema.md](file:///c:/shaurya/Online%20Gardening%20Community%20Platform/docs/database-schema.md)<br>• `com.gardenconnect.controller.*`<br>• `com.gardenconnect.service.*`<br>• `src/main/webapp/WEB-INF/views/` | 1. 3-tier MVC architecture with pure Jakarta Servlets 6.0 and JSP 3.0.<br>2. Real-world community workflows (personal crop tracker, moderated tip authoring, community discussion forum).<br>3. Relational database with 9 normalized tables in 3NF with foreign key cascading.<br>4. Custom botanical UI tokens with Bootstrap 5 and Chart.js analytics. |
+| **1. Problem Understanding & Solution Design** | **8** | Architecture, Requirements & Domain Modeling | • [architecture.md](architecture.md)<br>• [database-schema.md](database-schema.md)<br>• `com.gardenconnect.controller.*`<br>• `com.gardenconnect.service.*`<br>• `src/main/webapp/WEB-INF/views/` | 1. 3-tier MVC architecture with pure Jakarta Servlets 6.0 and JSP 3.0.<br>2. Real-world community workflows (personal crop tracker, moderated tip authoring, community discussion forum).<br>3. Relational database with 9 normalized tables in 3NF with foreign key cascading.<br>4. Custom botanical UI tokens with Bootstrap 5 and Chart.js analytics. |
 | **2. Core Java Concepts** | **10** | OOP, Collections, Generics, Exceptions, Concurrency | • `BaseDAO<T, ID>`<br>• `PaginationUtil<T>`<br>• `BaseController`<br>• `ActivityProcessor`<br>• `AsyncActivityProcessor`<br>• `GardenConnectException` | 1. Strict encapsulation across all domain POJOs with guarded setters and defensive copies.<br>2. 14 servlet controllers inherit from abstract `BaseController`.<br>3. Interface-driven polymorphism (`Service` $\rightarrow$ `DAO` interfaces) adhering to DIP.<br>4. Custom exception hierarchy with structured error maps and try-with-resources.<br>5. Producer-Consumer multithreading with `LinkedBlockingQueue` and `ExecutorService`.<br>6. 43 passing automated JUnit 5 / Mockito unit tests. |
 | **3. Database Integration (JDBC)** | **8** | Persistence, Pooling, Transactions & Query Safety | • `database/schema.sql`<br>• `database/seed.sql`<br>• `DatabaseConfig.java`<br>• `com.gardenconnect.dao.*`<br>• `com.gardenconnect.dao.impl.*` | 1. HikariCP connection pool configuration (min idle: 5, max pool: 20).<br>2. 100% `PreparedStatement` usage with typed parameter binding (zero string concatenation).<br>3. Try-with-resources resource safety on `Connection`, `PreparedStatement`, `ResultSet`.<br>4. Manual ACID transaction management (`setAutoCommit(false)`, `commit()`, `rollback()`).<br>5. Database-level pagination using `LIMIT ? OFFSET ?`. |
 | **4. Servlets & Web Integration** | **7** | HTTP Protocol, Filters, Session Management & JSPs | • `web.xml`<br>• `com.gardenconnect.filter.*`<br>• `com.gardenconnect.listener.*`<br>• `com.gardenconnect.controller.*`<br>• `src/main/webapp/WEB-INF/views/` | 1. Native Jakarta Servlet 6.0 (`jakarta.servlet.*`) deployed on Apache Tomcat 10.1.<br>2. 5-stage filter chain: UTF-8 encoding, maintenance mode gate, session authentication, role RBAC, and CSRF token verification.<br>3. HTTP session management with 30-min timeouts and complete invalidation on logout.<br>4. 29 JSP views using JSTL tags (`<c:forEach>`, `<c:if>`, `<c:out>`) with zero raw scriptlets (`<% ... %>`).<br>5. Post/Redirect/Get (PRG) pattern with session flash messaging. |
@@ -106,11 +106,12 @@ This document serves as an exhaustive evaluation and grading guide for faculty e
 
 #### E. Automated Unit Testing (1 Mark)
 - 43 automated unit tests using **JUnit 5 (Jupiter)** and **Mockito 5**:
-  - `PasswordHasherTest`: 6 tests
-  - `ProjectServiceTest`: 10 tests
-  - `ModerationServiceTest`: 9 tests
-  - `ValidationUtilTest`: 12 tests
-  - `AsyncActivityProcessorTest`: 6 tests
+  - `PasswordHasherTest`: 4 tests
+  - `ProjectServiceTest`: 5 tests
+  - `ModerationServiceTest`: 4 tests
+  - `ValidationUtilTest`: 24 tests
+  - `PaginationUtilTest`: 4 tests
+  - `AsyncActivityProcessorTest`: 2 tests
 - Run and verify via `mvn clean test`.
 
 ---
@@ -212,3 +213,19 @@ Follow this step-by-step checklist to evaluate GardenConnect in a live examinati
    - Log in as `sarah_green` (Gardener) and navigate to `/admin/dashboard` $\rightarrow$ observe custom `403.jsp` (Access Denied).
 7. **Inspect Asynchronous Concurrency & Audit Trail**:
    - As `admin`, navigate to `/admin/activity` $\rightarrow$ verify audit entries recorded asynchronously by `GardenConnect-AsyncLogger`.
+8. **Verify Live Database & Runtime Health Endpoint**:
+   - Open [http://localhost:8085/gardenconnect/health](http://localhost:8085/gardenconnect/health) $\rightarrow$ verify JSON response `"status":"UP"` and `"database":"CONNECTED"`.
+
+---
+
+## 4. Review 2 Evaluation Rubric Mapping (Java GUI & Java Web)
+
+For **Review 2** (Project Structure, Database Design & Connectivity, UI/UX Aesthetics & Responsiveness), see [review-2-guide.md](review-2-guide.md) and the summary below:
+
+| Rubric Category | Criterion | Marks | GardenConnect Implementation Evidence |
+|---|---|:---:|---|
+| **Java GUI Based** | Servlet Implementation | **10** | 15 Jakarta 6.0 Servlets (`BaseController` hierarchy, `@WebServlet`, 5-stage filter chain, `/health` JSON endpoint, PRG pattern) |
+| **Java GUI Based** | Code Quality & Execution | **5** | Modular MVC + Service + DAO layers, Javadoc comments, SLF4J logging, one-click `start.bat` & Tomcat 10.1 execution |
+| **Java Web Based** | Code Quality & Testing | **10** | Interface-driven DIP, `PreparedStatement` 100% SQL safety, 43/43 passing JUnit 5 + Mockito unit tests |
+| **Java Web Based** | Teamwork & Collaboration | **5** | Clear GitHub workflow, `CONTRIBUTING.md`, `CHANGELOG.md`, modular package ownership, PR checklist |
+| **Both Rubrics** | Innovation / Extra Effort | **2** | Bounded `BlockingQueue` async audit logger, HikariCP pool + env fallback, constant-time CSRF defense, Chart.js analytics, interactive HTML/PDF Review 2 presentation deck |

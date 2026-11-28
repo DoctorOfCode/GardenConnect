@@ -11,6 +11,9 @@
 [![Tests: 43 Passing](https://img.shields.io/badge/JUnit%205%20%2F%20Mockito-43%20Passing-brightgreen.svg)](docs/testing.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Academic Rubric](https://img.shields.io/badge/GUVI--HCL%20Rubric-33%2F33%20Marks-purple.svg)](docs/academic-rubric-mapping.md)
+[![Review 2 Ready](https://img.shields.io/badge/Review%202-Calibrated%20%26%20Ready-2d8a4e.svg)](docs/review-2-guide.md)
+
+> **Review 2 Quick Links**: [Review 2 Evaluation Guide](docs/review-2-guide.md) | [Interactive Presentation Deck (HTML / PDF Export)](docs/presentation/GardenConnect-Review2-Presentation.html) | [ER Diagram & Schema](docs/database-schema.md) | [One-Click Windows Launcher](start.bat)
 
 ---
 
@@ -604,7 +607,10 @@ GardenConnect/
 │   ├── database-schema.md                # Data dictionary, relationships & ER diagrams
 │   ├── api-and-routes.md                 # Complete HTTP routes & authorization mapping
 │   ├── testing.md                        # Automated test suite breakdown & instructions
-│   ├── academic-rubric-mapping.md        # GUVI–HCL 33-mark academic rubric verification matrix
+│   ├── academic-rubric-mapping.md        # Academic & Review 2 rubric verification matrix
+│   ├── review-2-guide.md                 # Review 2 evaluation checklist & submission guide
+│   ├── presentation/                     # Review 2 presentation deck (HTML + 1-click PDF export)
+│   │   └── GardenConnect-Review2-Presentation.html
 │   └── screenshots/                      # UI captures & visual walkthrough guide
 │       └── README.md                     # Screen inventory, specifications & capture guide
 │
@@ -623,7 +629,7 @@ GardenConnect/
 │   │   ├── java/
 │   │   │   └── com/gardenconnect/
 │   │   │       ├── config/               # AppConfig, DatabaseConfig (HikariCP pool)
-│   │   │       ├── controller/           # BaseController, HomeController, AuthController, etc.
+│   │   │       ├── controller/           # BaseController, HomeController, AuthController, HealthCheckController (/health)
 │   │   │       │   ├── admin/            # Admin controllers (Dashboard, Users, Moderation, Settings, Activity)
 │   │   │       │   └── gardener/         # Gardener controllers (Dashboard, Profile, Tips, Discussions, Projects)
 │   │   │       ├── dao/                  # BaseDAO<T, ID> & DAO interfaces
@@ -662,10 +668,10 @@ GardenConnect/
 │   └── test/
 │       └── java/
 │           └── com/gardenconnect/
-│               ├── concurrency/          # AsyncActivityProcessorTest (6 tests)
-│               ├── security/             # PasswordHasherTest (6 tests)
-│               ├── service/              # ProjectServiceTest (10 tests), ModerationServiceTest (9 tests)
-│               └── util/                 # ValidationUtilTest (12 tests)
+│               ├── concurrency/          # AsyncActivityProcessorTest (2 tests)
+│               ├── security/             # PasswordHasherTest (4 tests)
+│               ├── service/              # ProjectServiceTest (5 tests), ModerationServiceTest (4 tests)
+│               └── util/                 # PaginationUtilTest (4 tests), ValidationUtilTest (24 tests)
 ```
 
 ---
@@ -1062,7 +1068,15 @@ The following prospective features represent architectural roadmaps for future r
 
 ---
 
-## 16. Contributing Guidelines
+## 16. Teamwork, Collaboration & Contributing Guidelines
+
+GardenConnect is structured for collaborative team development using modular package boundaries (`controller`, `service`, `dao`, `model`, `filter`, `webapp/WEB-INF/views`):
+
+### Team Collaboration Workflow
+- **Branching Strategy**: `main` (stable releases) $\leftarrow$ `develop` (integration) $\leftarrow$ `feature/<module-name>` / `fix/<issue>`.
+- **Commit Convention**: Conventional Commits (`feat(servlets): ...`, `fix(dao): ...`, `docs(ui): ...`, `test(service): ...`).
+- **Pull Request Standards**: Every PR requires passing `mvn test`, Javadoc on public APIs, zero raw SQL concatenation, and peer review.
+- **Release Tracking**: Documented in [CHANGELOG.md](CHANGELOG.md).
 
 We welcome community contributions, bug fixes, and horticultural taxonomies! Please review our [CONTRIBUTING.md](CONTRIBUTING.md) for full details on:
 1. Forking the repository and creating feature branches (`feature/my-enhancement`).

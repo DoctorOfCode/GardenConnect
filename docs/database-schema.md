@@ -218,9 +218,9 @@ Asynchronously populated audit trail.
 # 1. Access MySQL Server
 mysql -u root -p
 
-# 2. Execute schema initialization
-source c:/shaurya/Online Gardening Community Platform/database/schema.sql;
+# 2. Execute schema initialization (from project root)
+source database/schema.sql;
 
 # 3. Seed initial categories, settings, and demo accounts
-source c:/shaurya/Online Gardening Community Platform/database/seed.sql;
+source database/seed.sql;
 ```

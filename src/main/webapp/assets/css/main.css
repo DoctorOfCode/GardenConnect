@@ -367,6 +367,7 @@ a:hover {
         width: 100%;
         border-right: none;
         border-bottom: 1px solid var(--gc-border);
+        padding: 0.85rem 1rem;
     }
     .hero-section {
         padding: 3.5rem 0 3rem;
@@ -377,4 +378,33 @@ a:hover {
     .dashboard-content {
         padding: 1.25rem;
     }
+}
+
+@media (max-width: 575.98px) {
+    .hero-section h1 {
+        font-size: 1.85rem;
+    }
+    .stat-box {
+        padding: 1rem;
+    }
+    .stat-number {
+        font-size: 1.6rem;
+    }
+}
+
+/* Accessibility & Interactive Polish */
+a:focus-visible,
+button:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible {
+    outline: 3px solid rgba(36, 91, 58, 0.35);
+    outline-offset: 2px;
+}
+
+.hover-white:hover {
+    color: #ffffff !important;
+}
+
+.table-responsive {
+    border-radius: var(--gc-radius-sm);
 }
