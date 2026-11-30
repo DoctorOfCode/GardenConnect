@@ -10,10 +10,9 @@
 [![HikariCP](https://img.shields.io/badge/Connection%20Pool-HikariCP%205.1-lightgrey.svg)](https://github.com/brettwooldridge/HikariCP)
 [![Tests: 43 Passing](https://img.shields.io/badge/JUnit%205%20%2F%20Mockito-43%20Passing-brightgreen.svg)](docs/testing.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Academic Rubric](https://img.shields.io/badge/GUVI--HCL%20Rubric-33%2F33%20Marks-purple.svg)](docs/academic-rubric-mapping.md)
-[![Review 2 Ready](https://img.shields.io/badge/Review%202-Calibrated%20%26%20Ready-2d8a4e.svg)](docs/review-2-guide.md)
+[![Health Probe](https://img.shields.io/badge/Health%20Endpoint-%2Fhealth-2d8a4e.svg)](docs/api-and-routes.md)
 
-> **Review 2 Quick Links**: [Review 2 Evaluation Guide](docs/review-2-guide.md) | [Interactive Presentation Deck (HTML / PDF Export)](docs/presentation/GardenConnect-Review2-Presentation.html) | [ER Diagram & Schema](docs/database-schema.md) | [One-Click Windows Launcher](start.bat)
+> **Quick Links**: [Architecture Guide](docs/architecture.md) | [ER Diagram & Schema](docs/database-schema.md) | [API & Routes](docs/api-and-routes.md) | [Automated Testing](docs/testing.md) | [Windows Launcher](start.bat)
 
 ---
 
@@ -55,11 +54,10 @@
     - [Actual Verified Test Results (43/43 Passing)](#actual-verified-test-results-4343-passing)
 12. [User Interface & Visual Walkthrough](#12-user-interface--visual-walkthrough)
 13. [Troubleshooting Guide](#13-troubleshooting-guide)
-14. [GUVI–HCL Academic Evaluation Rubric Mapping (33 Marks Total)](#14-guvihcl-academic-evaluation-rubric-mapping-33-marks-total)
-15. [Future Roadmap (Planned Enhancements)](#15-future-roadmap-planned-enhancements)
-16. [Contributing Guidelines](#16-contributing-guidelines)
-17. [License](#17-license)
-18. [Maintainer & Contact Information](#18-maintainer--contact-information)
+14. [Future Roadmap (Planned Enhancements)](#14-future-roadmap-planned-enhancements)
+15. [Teamwork, Collaboration & Contributing Guidelines](#15-teamwork-collaboration--contributing-guidelines)
+16. [License](#16-license)
+17. [Maintainer & Contact Information](#17-maintainer--contact-information)
 
 ---
 
@@ -237,6 +235,7 @@ graph TD
         Controllers --> AuthCtrl[AuthController /login, /register, /logout]
         Controllers --> TipCtrl[TipController /tips]
         Controllers --> DiscCtrl[DiscussionController /discussions]
+        Controllers --> HealthCtrl[HealthCheckController /health]
         Controllers --> GardCtrl[Gardener Controllers /gardener/*]
         Controllers --> AdminCtrl[Admin Controllers /admin/*]
     end
@@ -484,7 +483,7 @@ GardenConnect was engineered to demonstrate software architecture and mastery of
    - Access is mediated through validated getters and setters. Sensitive credentials (`password_hash`) are guarded and never exposed to views or serialized into audit telemetry.
    - Defensive copying is used for mutable objects like `java.util.Date` and timestamp instances.
 2. **Inheritance**:
-   - **Controller Hierarchy**: All 14 servlet controllers inherit from an abstract `BaseController` (`com.gardenconnect.controller.BaseController`), which extends `HttpServlet`. `BaseController` centralizes shared HTTP operations:
+   - **Controller Hierarchy**: 14 domain servlet controllers inherit from an abstract `BaseController` (`com.gardenconnect.controller.BaseController`), which extends `HttpServlet`, alongside `HealthCheckController` (`GET /health`) for runtime telemetry. `BaseController` centralizes shared HTTP operations:
      - `forward(req, resp, jspPath)`: Dispatches to views with standardized attribute binding.
      - `redirect(resp, path)`: Handles context-aware HTTP 302 redirects.
      - `setFlashSuccess(req, msg)` / `setFlashError(req, msg)`: Manages one-time session alert messages.
@@ -601,16 +600,14 @@ GardenConnect/
 ├── README.md                             # Comprehensive project documentation
 ├── CONTRIBUTING.md                       # Open-source contribution guidelines
 ├── CHANGELOG.md                          # Release history & feature changelog
+├── start.bat                             # One-click Windows setup & deployment launcher
+├── stop.bat                              # Clean Windows Tomcat & MySQL shutdown script
 │
 ├── docs/
 │   ├── architecture.md                   # MVC design, filter pipeline & concurrency docs
 │   ├── database-schema.md                # Data dictionary, relationships & ER diagrams
 │   ├── api-and-routes.md                 # Complete HTTP routes & authorization mapping
 │   ├── testing.md                        # Automated test suite breakdown & instructions
-│   ├── academic-rubric-mapping.md        # Academic & Review 2 rubric verification matrix
-│   ├── review-2-guide.md                 # Review 2 evaluation checklist & submission guide
-│   ├── presentation/                     # Review 2 presentation deck (HTML + 1-click PDF export)
-│   │   └── GardenConnect-Review2-Presentation.html
 │   └── screenshots/                      # UI captures & visual walkthrough guide
 │       └── README.md                     # Screen inventory, specifications & capture guide
 │
@@ -679,6 +676,16 @@ GardenConnect/
 ## 9. Installation & Local Deployment Guide
 
 Follow this guide to deploy GardenConnect locally on Java 17, Apache Maven, MySQL 8.0, and Apache Tomcat 10.1.
+
+### Option 0: One-Click Windows Launcher (`start.bat`)
+
+On Windows, run `start.bat` from the project root to automatically detect JDK 17+, Maven, Tomcat 10.1, and MySQL 8.0, initialize the `gardenconnect` schema and seed data, package `target/gardenconnect.war`, deploy to Tomcat, and open the portal in your browser:
+
+```bat
+start.bat
+```
+
+Use `start.bat rebuild` to force a clean Maven WAR rebuild, and `stop.bat` to stop the application server cleanly.
 
 ### Prerequisites
 
@@ -1042,22 +1049,7 @@ GardenConnect is styled using a custom **Botanical Design System** implemented i
 
 ---
 
-## 14. GUVI–HCL Academic Evaluation Rubric Mapping (33 Marks Total)
-
-This application was engineered specifically to fulfill and exceed the **GUVI–HCL 33-Mark Java Web Development Academic Evaluation Rubric**:
-
-| Rubric Criterion | Marks | Implemented Classes / Source Files | Demonstration Procedure | Concrete Evidence to Inspect |
-|---|:---:|---|---|---|
-| **1. Problem Understanding & Solution Design** | **8** | • `docs/architecture.md`<br>• `docs/database-schema.md`<br>• `com.gardenconnect.controller.*`<br>• `com.gardenconnect.service.*`<br>• `src/main/webapp/WEB-INF/views/` | 1. Open landing page `/` and demonstrate botanical branding.<br>2. Log in as Gardener (`sarah_green` / `Gardener@123`); demonstrate personal project tracking and progress slider.<br>3. Submit a new tip; show it enters `PENDING` moderation state.<br>4. Log in as Admin (`admin` / `Admin@123456`); review moderation queue, approve tip, and observe live on public feed.<br>5. Inspect ER diagram and clean 3-tier MVC layer separation. | • Clean MVC directory structure.<br>• Real database-driven dashboards for both roles.<br>• Content moderation workflow separating public visitors from registered creators.<br>• Responsive botanical UI built with Bootstrap 5 and Chart.js. |
-| **2. Core Java Concepts** | **10** | • `BaseDAO<T, ID>` (Generics & Abstraction)<br>• `PaginationUtil<T>` (Generics)<br>• `BaseController` (Inheritance & Polymorphism)<br>• `ActivityProcessor` (Interface & DIP)<br>• `GardenConnectException` hierarchy<br>• `AsyncActivityProcessor` (Multithreading & Concurrency) | 1. **Encapsulation**: Show private fields with getters/setters in models (`User.java`, `Tip.java`).<br>2. **Inheritance & Polymorphism**: Show all controllers extending `BaseController` and overriding `doGet`/`doPost`.<br>3. **Interfaces**: Show `ActivityProcessor`, `UserDAO`, `UserService` decoupling business rules.<br>4. **Generics**: Show `BaseDAO<T, ID>` and `PaginationUtil<T>` ensuring compile-time type safety.<br>5. **Exception Handling**: Trigger validation errors (e.g. project progress > 100); show custom exception caught and converted to user-friendly alert.<br>6. **Multithreading**: Show background thread `GardenConnect-AsyncLogger` consuming from `LinkedBlockingQueue` and updating `AtomicInteger` counters. | • Zero raw types in collection signatures.<br>• Custom exception hierarchy (`ResourceNotFoundException`, `UnauthorizedActionException`, `ValidationException`).<br>• Producer-Consumer concurrency pattern using `ExecutorService`, `BlockingQueue`, `AtomicInteger`, and `ConcurrentHashMap`.<br>• 43 passing automated JUnit 5 tests. |
-| **3. Database Integration (JDBC)** | **8** | • `database/schema.sql`<br>• `database/seed.sql`<br>• `com.gardenconnect.config.DatabaseConfig`<br>• `com.gardenconnect.dao.*`<br>• `com.gardenconnect.dao.impl.*` | 1. Inspect `schema.sql`: show 9 normalized tables, foreign keys, unique constraints, and indexes.<br>2. Show `DatabaseConfig`: HikariCP connection pooling configured via environment variables and properties.<br>3. Inspect DAO classes: show 100% usage of `PreparedStatement` with typed parameter binding (`setString`, `setLong`).<br>4. Show try-with-resources blocks closing `Connection`, `PreparedStatement`, and `ResultSet`.<br>5. Show database transactions (`setAutoCommit(false)`, `commit()`, `rollback()`) for multi-step operations. | • Zero dynamic SQL string concatenation.<br>• High-performance connection pooling via HikariCP.<br>• Graceful database error logging through SLF4J/Logback without exposing SQL stack traces to end users.<br>• SQL-level pagination (`LIMIT ? OFFSET ?`). |
-| **4. Servlets & Web Integration** | **7** | • `src/main/webapp/WEB-INF/web.xml`<br>• `com.gardenconnect.filter.*`<br>• `com.gardenconnect.listener.*`<br>• `com.gardenconnect.controller.*`<br>• `src/main/webapp/WEB-INF/views/` | 1. Show `web.xml` and `@WebServlet` route configurations.<br>2. Demonstrate Filter Pipeline:<br>&nbsp;&nbsp;a. `EncodingFilter` enforcing UTF-8.<br>&nbsp;&nbsp;b. `AuthenticationFilter` blocking unauthenticated requests to `/gardener/*` and `/admin/*`.<br>&nbsp;&nbsp;c. `AuthorizationFilter` blocking non-admins from `/admin/*` (HTTP 403).<br>&nbsp;&nbsp;d. `CsrfFilter` validating tokens on POST forms.<br>3. Show `AppContextListener` managing pool lifecycle and `SessionListener` tracking active sessions.<br>4. Demonstrate Redirect-After-POST pattern with flash message feedback. | • Strict Jakarta Servlet 6.0 (`jakarta.servlet.*`) compatibility with Tomcat 10.1.<br>• Clean separation of Servlets (controllers) and JSP/JSTL (views).<br>• Session-based authentication with BCrypt verification.<br>• Complete CSRF protection on all state-changing endpoints. |
-
-*For line-by-line file references and evaluation notes, consult [docs/academic-rubric-mapping.md](docs/academic-rubric-mapping.md).*
-
----
-
-## 15. Future Roadmap (Planned Enhancements)
+## 14. Future Roadmap (Planned Enhancements)
 
 The following prospective features represent architectural roadmaps for future releases and are not claimed as completed in the current release:
 
@@ -1068,7 +1060,7 @@ The following prospective features represent architectural roadmaps for future r
 
 ---
 
-## 16. Teamwork, Collaboration & Contributing Guidelines
+## 15. Teamwork, Collaboration & Contributing Guidelines
 
 GardenConnect is structured for collaborative team development using modular package boundaries (`controller`, `service`, `dao`, `model`, `filter`, `webapp/WEB-INF/views`):
 
@@ -1086,7 +1078,7 @@ We welcome community contributions, bug fixes, and horticultural taxonomies! Ple
 
 ---
 
-## 17. License
+## 16. License
 
 GardenConnect is open-source software licensed under the **[MIT License](LICENSE)**.
 
@@ -1106,8 +1098,8 @@ copies or substantial portions of the Software.
 
 ---
 
-## 18. Maintainer & Contact Information
+## 17. Maintainer & Contact Information
 
-- **Project Lead & Architect**: Academic Submission & Open-Source Maintainer
-- **Repository**: [https://github.com/Sakshamtiwari15/GardenConnect](https://github.com/Sakshamtiwari15/GardenConnect)
-- **Documentation**: [docs/architecture.md](docs/architecture.md) | [docs/database-schema.md](docs/database-schema.md) | [docs/api-and-routes.md](docs/api-and-routes.md) | [docs/academic-rubric-mapping.md](docs/academic-rubric-mapping.md)
+- **Project Maintainers**: GardenConnect Open-Source Contributors
+- **Architecture & Stack**: Java 17 LTS, Jakarta Servlet 6.0, JSP 3.0, HikariCP, MySQL 8.0
+- **Documentation**: [docs/architecture.md](docs/architecture.md) | [docs/database-schema.md](docs/database-schema.md) | [docs/api-and-routes.md](docs/api-and-routes.md) | [docs/testing.md](docs/testing.md)
