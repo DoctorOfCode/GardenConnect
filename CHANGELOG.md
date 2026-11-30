@@ -18,5 +18,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Asynchronous activity logging powered by Java `ExecutorService`, thread-safe tracking (`AtomicInteger`, `ConcurrentHashMap`), and graceful shutdown in `AppContextListener`.
 - Custom botanical design system styled with HTML5, CSS3, Bootstrap 5, and Chart.js.
 - JUnit 5 test suite covering validation, security, business logic, pagination, and concurrency.
-- Comprehensive documentation: Architecture, Database Schema, API/Routes, Academic Rubric Mapping, and Installation Guide.
+- Comprehensive documentation: Architecture, Database Schema, API/Routes, Testing Guide, and Installation Guide.
 - Integration audit and verification: verified all 14 servlet routes, 29 JSP views, 9 database tables, 5-stage filter chain in web.xml, and 43 automated unit tests.

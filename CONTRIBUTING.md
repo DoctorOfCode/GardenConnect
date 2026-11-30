@@ -9,7 +9,7 @@ Thank you for your interest in contributing to GardenConnect! We welcome communi
 ## Development Workflow
 1. Fork the repository and clone your fork locally:
    ```bash
-   git clone https://github.com/Sakshamtiwari15/GardenConnect.git
+   git clone https://github.com/<your-username>/GardenConnect.git
    cd GardenConnect
    ```
 2. Create a new topic branch:

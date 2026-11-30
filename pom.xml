@@ -11,7 +11,7 @@
     <packaging>war</packaging>
 
     <name>GardenConnect</name>
-    <description>Online Gardening Community Platform - Production-Quality University Java Web Project</description>
+    <description>Online Gardening Community Platform - Enterprise Jakarta EE 10 &amp; MySQL Web Application</description>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

@@ -45,3 +45,6 @@ uploads/
 temp/
 scratch/
 database/data/
+
+# Local Generated Presentation PDFs
+docs/*.pdf
