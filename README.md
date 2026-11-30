@@ -55,9 +55,7 @@
 12. [User Interface & Visual Walkthrough](#12-user-interface--visual-walkthrough)
 13. [Troubleshooting Guide](#13-troubleshooting-guide)
 14. [Future Roadmap (Planned Enhancements)](#14-future-roadmap-planned-enhancements)
-15. [Teamwork, Collaboration & Contributing Guidelines](#15-teamwork-collaboration--contributing-guidelines)
-16. [License](#16-license)
-17. [Maintainer & Contact Information](#17-maintainer--contact-information)
+15. [Contributing Guidelines & Contributors](#15-contributing-guidelines--contributors)
 
 ---
 
@@ -1060,46 +1058,17 @@ The following prospective features represent architectural roadmaps for future r
 
 ---
 
-## 15. Teamwork, Collaboration & Contributing Guidelines
+## 15. Contributing Guidelines & Contributors
 
-GardenConnect is structured for collaborative team development using modular package boundaries (`controller`, `service`, `dao`, `model`, `filter`, `webapp/WEB-INF/views`):
+Contributions, bug fixes, and documentation improvements are welcome! Please review [CONTRIBUTING.md](CONTRIBUTING.md) for:
 
-### Team Collaboration Workflow
-- **Branching Strategy**: `main` (stable releases) $\leftarrow$ `develop` (integration) $\leftarrow$ `feature/<module-name>` / `fix/<issue>`.
-- **Commit Convention**: Conventional Commits (`feat(servlets): ...`, `fix(dao): ...`, `docs(ui): ...`, `test(service): ...`).
-- **Pull Request Standards**: Every PR requires passing `mvn test`, Javadoc on public APIs, zero raw SQL concatenation, and peer review.
-- **Release Tracking**: Documented in [CHANGELOG.md](CHANGELOG.md).
+- Branch naming (`feature/<name>`, `fix/<name>`, `docs/<name>`)
+- Conventional Commit guidelines (`feat:`, `fix:`, `test:`, `docs:`)
+- Coding conventions, SQL parameterization checks, `mvn test` verification, and PR checklist
 
-We welcome community contributions, bug fixes, and horticultural taxonomies! Please review our [CONTRIBUTING.md](CONTRIBUTING.md) for full details on:
-1. Forking the repository and creating feature branches (`feature/my-enhancement`).
-2. Adhering to Checkstyle and Java code formatting standards.
-3. Writing unit tests using JUnit 5 and Mockito.
-4. Submitting clean, rebased Pull Requests.
+### Maintainers & Contributors
 
----
+- **Saksham Tiwari** ([@Sakshamtiwari15](https://github.com/Sakshamtiwari15)) — Repository Owner & Core Architecture
+- **DrCode** ([@DoctorOfCode](https://github.com/DoctorOfCode)) — UI/UX Polish, JSP/EL Fixes, Runtime Config, Windows Launcher & Documentation
 
-## 16. License
-
-GardenConnect is open-source software licensed under the **[MIT License](LICENSE)**.
-
-```
-Copyright (c) 2026 GardenConnect Contributors
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-```
-
----
-
-## 17. Maintainer & Contact Information
-
-- **Project Maintainers**: GardenConnect Open-Source Contributors
-- **Architecture & Stack**: Java 17 LTS, Jakarta Servlet 6.0, JSP 3.0, HikariCP, MySQL 8.0
-- **Documentation**: [docs/architecture.md](docs/architecture.md) | [docs/database-schema.md](docs/database-schema.md) | [docs/api-and-routes.md](docs/api-and-routes.md) | [docs/testing.md](docs/testing.md)
+**Documentation**: [Architecture](docs/architecture.md) | [Database Schema](docs/database-schema.md) | [API & Routes](docs/api-and-routes.md) | [Testing](docs/testing.md) | [Changelog](CHANGELOG.md) | [License (MIT)](LICENSE)
