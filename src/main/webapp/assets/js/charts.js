@@ -1,14 +1,24 @@
 /**
  * GardenConnect - Chart.js Visualizations
  */
+function decodeHtmlEntities(str) {
+    if (!str) return str;
+    const txt = document.createElement('textarea');
+    txt.innerHTML = str;
+    return txt.value;
+}
+
 function initAdminCharts(categoryLabels, categoryData, statusLabels, statusData) {
+    const cleanCategoryLabels = (categoryLabels || []).map(decodeHtmlEntities);
+    const cleanStatusLabels = (statusLabels || []).map(decodeHtmlEntities);
+
     // 1. Tips by Category Doughnut Chart
     const categoryCtx = document.getElementById('tipsByCategoryChart');
-    if (categoryCtx && categoryLabels && categoryLabels.length > 0) {
+    if (categoryCtx && cleanCategoryLabels.length > 0) {
         new Chart(categoryCtx, {
             type: 'doughnut',
             data: {
-                labels: categoryLabels,
+                labels: cleanCategoryLabels,
                 datasets: [{
                     data: categoryData,
                     backgroundColor: [
@@ -37,11 +47,11 @@ function initAdminCharts(categoryLabels, categoryData, statusLabels, statusData)
 
     // 2. Projects by Status Bar Chart
     const statusCtx = document.getElementById('projectsByStatusChart');
-    if (statusCtx && statusLabels && statusLabels.length > 0) {
+    if (statusCtx && cleanStatusLabels.length > 0) {
         new Chart(statusCtx, {
             type: 'bar',
             data: {
-                labels: statusLabels,
+                labels: cleanStatusLabels,
                 datasets: [{
                     label: 'Projects',
                     data: statusData,

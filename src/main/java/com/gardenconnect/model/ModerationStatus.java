@@ -4,9 +4,9 @@ package com.gardenconnect.model;
  * State lifecycle enum for community submitted tips and discussions.
  */
 public enum ModerationStatus {
-    PENDING("Pending Review", "badge-warning", "Awaiting moderator review before public release"),
-    APPROVED("Approved", "badge-success", "Content is public and visible to community"),
-    REJECTED("Rejected", "badge-danger", "Content violates guidelines and is hidden from public");
+    PENDING("Pending Review", "bg-warning text-dark", "Awaiting moderator review before public release"),
+    APPROVED("Approved", "bg-success text-white", "Content is public and visible to community"),
+    REJECTED("Rejected", "bg-danger text-white", "Content violates guidelines and is hidden from public");
 
     private final String label;
     private final String badgeClass;
