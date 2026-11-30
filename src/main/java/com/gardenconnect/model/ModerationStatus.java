@@ -22,6 +22,10 @@ public enum ModerationStatus {
         return label;
     }
 
+    public String getDisplayName() {
+        return label;
+    }
+
     public String getBadgeClass() {
         return badgeClass;
     }

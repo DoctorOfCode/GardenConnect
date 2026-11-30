@@ -119,14 +119,11 @@
                                 </div>
                             </c:if>
 
-                            <!-- Review Audit details if reviewed -->
-                            <c:if test="${not empty tipItem.reviewedBy}">
+                            <!-- Review Audit details if rejected or moderated -->
+                            <c:if test="${not empty tipItem.rejectionReason}">
                                 <div class="alert alert-secondary py-2 px-3 small mb-3">
-                                    <strong>Moderator:</strong> <c:out value="${tipItem.reviewedBy}" /> &bull;
-                                    <strong>Reviewed on:</strong> <c:out value="${tipItem.reviewedAtFormatted}" />
-                                    <c:if test="${not empty tipItem.rejectionReason}">
-                                        <br/><strong>Rejection Reason:</strong> <c:out value="${tipItem.rejectionReason}" />
-                                    </c:if>
+                                    <strong>Updated on:</strong> <c:out value="${tipItem.reviewedAtFormatted}" />
+                                    <br/><strong>Rejection Reason:</strong> <c:out value="${tipItem.rejectionReason}" />
                                 </div>
                             </c:if>
 

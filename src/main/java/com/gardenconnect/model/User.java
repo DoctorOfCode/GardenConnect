@@ -1,5 +1,7 @@
 package com.gardenconnect.model;
 
+import com.gardenconnect.util.DateTimeUtil;
+
 import java.io.Serializable;
 import java.sql.Timestamp;
 import java.util.Objects;
@@ -154,6 +156,10 @@ public class User implements Serializable {
 
     public boolean isAdmin() {
         return this.role == Role.ADMIN;
+    }
+
+    public String getCreatedAtFormatted() {
+        return DateTimeUtil.formatDisplayDate(createdAt);
     }
 
     @Override
