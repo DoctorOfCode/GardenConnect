@@ -141,7 +141,7 @@ if not defined MYSQL_DIR (
     if !ERRORLEVEL! equ 0 for /f "delims=" %%I in ('where mysql.exe') do set "MYSQL_DIR=%%~dpI"
 )
 
-:: Check if port 3306 is listening, otherwise try starting MySQL service
+:: Check if port 3306 is listening, otherwise try starting MySQL service or standalone mysqld
 netstat -ano | find ":3306 " >nul 2>&1
 if !ERRORLEVEL! neq 0 (
     echo [INFO] Starting MySQL Windows service...
@@ -152,6 +152,21 @@ if !ERRORLEVEL! neq 0 (
         net start MySQL >nul 2>&1
     )
     timeout /t 3 /nobreak >nul
+)
+
+:: Fallback to standalone project MySQL data directory if port 3306 is still inactive
+netstat -ano | find ":3306 " >nul 2>&1
+if !ERRORLEVEL! neq 0 (
+    if defined MYSQL_DIR if exist "%MYSQL_DIR%\mysqld.exe" (
+        set "DATA_DIR=%PROJECT_DIR%database\data"
+        if not exist "!DATA_DIR!" (
+            echo [INFO] Initializing standalone MySQL data directory...
+            "%MYSQL_DIR%\mysqld.exe" --initialize-insecure --datadir="!DATA_DIR!"
+        )
+        echo [INFO] Starting standalone MySQL Server on port 3306...
+        start "GardenConnect-MySQL" /min "%MYSQL_DIR%\mysqld.exe" --datadir="!DATA_DIR!" --port=3306 --console
+        timeout /t 4 /nobreak >nul
+    )
 )
 
 netstat -ano | find ":3306 " >nul 2>&1
@@ -217,8 +232,11 @@ if not exist "%PROJECT_DIR%src\main\resources\db.properties" (
 )
 
 :: ========================================================
-:: 5. Ensure target/gardenconnect.war exists
+:: 5. Ensure target/gardenconnect.war exists (or rebuild requested)
 :: ========================================================
+if /I "%~1"=="rebuild" (
+    if exist "%PROJECT_DIR%target\gardenconnect.war" del /F /Q "%PROJECT_DIR%target\gardenconnect.war" >nul 2>&1
+)
 if not exist "%PROJECT_DIR%target\gardenconnect.war" (
     echo [INFO] Packaging gardenconnect.war with Maven...
     call "!MAVEN_CMD!" clean package -DskipTests
@@ -240,26 +258,19 @@ echo [OK] Deployment updated.
 :: 7. Start Apache Tomcat
 :: ========================================================
 set "PORT=8085"
-netstat -ano | find ":8085 " >nul 2>&1
-if !ERRORLEVEL! neq 0 (
-    netstat -ano | find ":8080 " >nul 2>&1
-    if !ERRORLEVEL! equ 0 (
-        set "PORT=8080"
-        echo [OK] Tomcat is already running on port 8080.
-    ) else (
-        echo [INFO] Starting Apache Tomcat...
-        set "TITLE=GardenConnect-Tomcat"
-        call "%TOMCAT_DIR%\bin\startup.bat"
-        echo [INFO] Waiting for Tomcat to initialize...
-        ping 127.0.0.1 -n 6 >nul
-    )
-) else (
-    echo [OK] Tomcat is already running on port 8085.
-)
+findstr /C:"Connector port=\"8080\"" "%TOMCAT_DIR%\conf\server.xml" >nul 2>&1
+if !ERRORLEVEL! equ 0 set "PORT=8080"
 
-:: Verify port 8085 vs 8080
-netstat -ano | find ":8085 " >nul 2>&1
-if !ERRORLEVEL! equ 0 set "PORT=8085"
+netstat -ano | find ":!PORT! " >nul 2>&1
+if !ERRORLEVEL! neq 0 (
+    echo [INFO] Starting Apache Tomcat on port !PORT!...
+    set "TITLE=GardenConnect-Tomcat"
+    call "%TOMCAT_DIR%\bin\startup.bat"
+    echo [INFO] Waiting for Tomcat to initialize...
+    ping 127.0.0.1 -n 6 >nul
+) else (
+    echo [OK] Tomcat is already running on port !PORT!.
+)
 
 echo.
 echo ========================================================

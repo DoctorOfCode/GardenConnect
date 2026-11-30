@@ -55,10 +55,10 @@
                     </p>
                 </div>
 
-                <!-- Academic Evaluation Demo Credentials Hint Box -->
+                <!-- Demo Account Credentials Hint Box -->
                 <div class="mt-4 p-3 bg-light rounded border small">
                     <div class="fw-bold text-success mb-1 d-flex align-items-center gap-1">
-                        <i class="bi bi-info-circle-fill"></i> Evaluator Demo Credentials:
+                        <i class="bi bi-info-circle-fill"></i> Demo Account Credentials:
                     </div>
                     <div class="d-flex justify-content-between mb-1">
                         <span><strong>Admin:</strong> <code>admin</code></span>

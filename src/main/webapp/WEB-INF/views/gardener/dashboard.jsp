@@ -18,7 +18,7 @@
             <div class="row align-items-center">
                 <div class="col-md-8">
                     <span class="badge bg-warning text-dark px-3 py-1 rounded-pill fw-bold mb-2">Gardener Portal</span>
-                    <h1 class="display-6 fw-bold mb-2">Welcome back, <c:out value="${sessionScope.currentUser.fullName}" />!</h1>
+                    <h1 class="display-6 fw-bold mb-2 text-white">Welcome back, <c:out value="${sessionScope.currentUser.fullName}" />!</h1>
                     <p class="mb-0 text-white-50">
                         Track your crops, share your growing successes, and connect with fellow gardeners.
                     </p>

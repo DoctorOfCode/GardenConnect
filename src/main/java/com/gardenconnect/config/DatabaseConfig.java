@@ -43,8 +43,8 @@ public final class DatabaseConfig {
                         String user = getEnvOrProp("DB_USER", "db.username", props, "root");
                         String password = getEnvOrProp("DB_PASSWORD", "db.password", props, "");
 
-                        String jdbcUrl = props.getProperty("db.url");
-                        if (jdbcUrl == null || jdbcUrl.trim().isEmpty()) {
+                        String jdbcUrl = getEnvOrProp("DB_URL", "db.url", props, "");
+                        if (jdbcUrl.isEmpty()) {
                             jdbcUrl = String.format(
                                     "jdbc:mysql://%s:%s/%s?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&characterEncoding=UTF-8",
                                     host, port, dbName

@@ -1,5 +1,7 @@
 package com.gardenconnect.model;
 
+import com.gardenconnect.util.DateTimeUtil;
+
 import java.io.Serializable;
 import java.sql.Timestamp;
 import java.util.Objects;
@@ -173,6 +175,22 @@ public class Tip implements Serializable {
 
     public boolean isApproved() {
         return this.moderationStatus == ModerationStatus.APPROVED;
+    }
+
+    public ModerationStatus getStatus() {
+        return moderationStatus;
+    }
+
+    public String getCreatedAtFormatted() {
+        return DateTimeUtil.formatDisplayDateTime(createdAt);
+    }
+
+    public String getReviewedAtFormatted() {
+        return DateTimeUtil.formatDisplayDateTime(updatedAt);
+    }
+
+    public String getReviewedBy() {
+        return null;
     }
 
     @Override

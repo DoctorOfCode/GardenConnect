@@ -14,7 +14,7 @@
                     A collaborative platform connecting horticulturalists, urban balcony growers, and enthusiastic beginners. Cultivating knowledge, sharing harvests, and celebrating biodiversity.
                 </p>
                 <div class="d-flex gap-3 fs-5 mt-3">
-                    <a href="https://github.com/Sakshamtiwari15/GardenConnect" target="_blank" rel="noopener noreferrer" aria-label="GardenConnect GitHub Repository" class="text-white-50 hover-white"><i class="bi bi-github"></i></a>
+                    <a href="${pageContext.request.contextPath}/gardener/projects" aria-label="Project Tracker" class="text-white-50 hover-white"><i class="bi bi-kanban"></i></a>
                     <a href="${pageContext.request.contextPath}/tips" aria-label="Gardening Tips" class="text-white-50 hover-white"><i class="bi bi-journal-richtext"></i></a>
                     <a href="${pageContext.request.contextPath}/discussions" aria-label="Community Discussions" class="text-white-50 hover-white"><i class="bi bi-chat-dots"></i></a>
                 </div>
@@ -42,14 +42,14 @@
                 </ul>
             </div>
 
-            <!-- Academic Rubric Info -->
+            <!-- Technology Stack Info -->
             <div class="col-lg-3 col-md-6">
-                <h5>Academic Showcase</h5>
+                <h5>Architecture &amp; Stack</h5>
                 <p class="small text-white-50 mb-2">
                     Developed with <strong>Java 17, Jakarta Servlets 6.0, JSP, JDBC</strong> and <strong>MySQL 8.0</strong> on Apache Tomcat 10.1.
                 </p>
                 <div class="bg-black bg-opacity-25 p-2 rounded small text-white-50 border border-secondary border-opacity-25">
-                    <i class="bi bi-mortarboard-fill text-warning me-1"></i>
+                    <i class="bi bi-layers-fill text-warning me-1"></i>
                     MVC Architecture &bull; BCrypt Hashing &bull; Connection Pooling &bull; Async Concurrency
                 </div>
             </div>
