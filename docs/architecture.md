@@ -60,7 +60,7 @@
   - `forward()`, `redirect()`, `sendForbidden()`, `sendNotFound()`, `sendInternalError()`
   - `setFlashSuccess()`, `setFlashError()`, `getAuthenticatedUser()`
 - **Route Segregation**:
-  - Public routes: `HomeController`, `AuthController`, `TipController`, `DiscussionController`
+  - Public routes: `HomeController`, `AuthController`, `TipController`, `DiscussionController`, `HealthCheckController` (`/health`)
   - Gardener routes: `GardenerDashboardController`, `GardenerProfileController`, `GardenerTipController`, `GardenerDiscussionController`, `GardenerProjectController`
   - Admin routes: `AdminDashboardController`, `AdminUserController`, `AdminModerationController`, `AdminSettingsController`, `AdminActivityController`
 
@@ -78,7 +78,7 @@
 
 ## 3. Concurrency & Asynchronous Processing
 
-To satisfy academic multithreading requirements and prevent web thread starvation during heavy logging:
+To guarantee low-latency request handling and prevent web thread starvation during heavy audit logging:
 1. **Producer-Consumer Pattern**:
    - `AsyncActivityProcessor` implements `ActivityProcessor`.
    - Uses a bounded `LinkedBlockingQueue<ActivityLog>` with a default capacity of 2,000 items.
@@ -118,7 +118,7 @@ To satisfy academic multithreading requirements and prevent web thread starvatio
 
 ## 5. Design Patterns Applied
 
-| Design Pattern | Implementation in GardenConnect | Academic Value |
+| Design Pattern | Implementation in GardenConnect | Engineering Value |
 |---|---|---|
 | **Model-View-Controller (MVC)** | Servlets (Controller), JSP/JSTL (View), Domain Models (Model) | Architecture & Separation of Concerns |
 | **Data Access Object (DAO)** | `UserDAO`, `TipDAO`, `GardeningProjectDAO` + JDBC | Decoupled Persistence & Abstraction |

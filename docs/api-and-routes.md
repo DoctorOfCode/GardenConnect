@@ -13,6 +13,7 @@ All HTTP endpoints are mapped using Jakarta Servlet `@WebServlet` annotations. S
 | `GET` | `/tips/view` | `TipController` | View single approved gardening tip detail & full instructions | Public | No |
 | `GET` | `/discussions` | `DiscussionController` | Browse approved community discussions | Public | No |
 | `GET` | `/discussions/view`| `DiscussionController` | View discussion thread, comments, and reply form | Public | No |
+| `GET` | `/health` | `HealthCheckController` | Return JSON runtime status (MySQL pool, sessions, async log queue) | Public | No |
 
 ---
 
